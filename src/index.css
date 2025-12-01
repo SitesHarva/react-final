@@ -1,68 +1,218 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+.App-Layout {
+    min-height: 100vh;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+.App-Header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background-color: #1e1e1e;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+    border-bottom: 1px solid #333;
+    color: #fff;
+    font-size: 1.2em;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+.User-Info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #282828;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.User-Avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #8c7ae6;
+    border: 2px solid #fff;
+}
+
+.Page-Container {
+    padding: 30px 40px;
+}
+
+.Movies-Grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    padding: 20px 0;
+}
+
+.MoviesListCard {
+    width: 300px;
+    background-color: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+    text-align: left;
+}
+
+.MoviesListCard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+    border-color: #8c7ae6;
+}
+
+.Card-Link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.Card-Content {
+    padding: 15px;
+}
+
+.Poster-Image {
+    width: 100%;
+    height: auto;
+    border-radius: 12px 12px 0 0;
+}
+
+.StarsRating {
+    color: #ffc400;
+    font-size: 1.2em;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.Genre-Container {
+    margin-top: 15px;
+    min-height: 30px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.GenreBadge {
+    padding: 8px 16px;
+    margin: 0;
+    color: #f0f0f0;
+    background-color: #333333;
+    border-radius: 20px;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 0.9em;
+    font-weight: 500;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.GenreBadge.active {
+    background-color: #8c7ae6;
+    box-shadow: 0 0 10px rgba(140, 122, 230, 0.6);
+}
+
+.GenreBadge:not(.active):hover {
+    background-color: #555;
+}
+
+.Search-Form {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0 30px 0;
+}
+
+.Search-Form input[type="text"] {
+    padding: 14px 25px;
+    width: 450px;
+    border: none;
+    background-color: #282828;
+    color: #fff;
+    border-radius: 10px 0 0 10px;
+    font-size: 1em;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.Search-Form button {
+    padding: 14px 30px;
+    border: none;
+    background-color: #8c7ae6;
+    color: white;
+    border-radius: 0 10px 10px 0;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.Search-Form button:hover {
+    background-color: #7a68cf;
+}
+
+.Pagination-Controls {
+    text-align: center;
+    padding: 30px 0;
+    color: #ccc;
+}
+
+.Pagination-Controls button {
+    padding: 12px 25px;
+    margin: 0 15px;
+    border: 1px solid #8c7ae6;
+    background-color: #1e1e1e;
+    color: #8c7ae6;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.Pagination-Controls button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    border-color: #555;
+    color: #555;
+}
+
+.Pagination-Controls button:hover:not(:disabled) {
+    background-color: #8c7ae6;
+    color: #fff;
+}
+
+.Page-Info {
+    font-size: 1.1em;
+    font-weight: 500;
+    color: #bbb;
+}
+
+.Movie-Detail-Container {
+    padding: 40px;
+    max-width: 1000px;
+    margin: 30px auto;
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    color: #f0f0f0;
+}
+
+.Back-Link {
+    color: #8c7ae6;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1em;
+    transition: color 0.2s;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.Detail-Content-Wrapper {
+    display: flex;
+    gap: 40px;
 }
